@@ -28,7 +28,15 @@ export default function ImpactPage() {
   const local = donations.filter((donation) => donation.source === 'local')
   const localCompleted = local.filter((donation) => donation.status === 'completed')
   const localActive = local.filter((donation) => donation.status !== 'completed')
-  const localRescued = localCompleted.reduce((sum, donation) => sum + donation.quantity, 0)
+  const localRescuedByUnit = localCompleted.reduce<Record<string, number>>((totals, donation) => {
+    totals[donation.unit] = (totals[donation.unit] ?? 0) + donation.quantity
+    return totals
+  }, {})
+  const localRescuedLabel =
+    Object.entries(localRescuedByUnit)
+      .filter(([, quantity]) => quantity > 0)
+      .map(([unit, quantity]) => `${formatNumber(quantity)} ${unit}`)
+      .join(', ') || '0'
   const localNgos = new Set(local.filter((donation) => donation.claimedBy).map((donation) => donation.claimedBy)).size
 
   const [liveStats, setLiveStats] = useState<ImpactSummary | null>(null)
@@ -36,15 +44,21 @@ export default function ImpactPage() {
   const [liveStatsError, setLiveStatsError] = useState<string | null>(null)
 
   useEffect(() => {
+    let active = true
     fetchImpactSummary()
       .then((stats) => {
+        if (!active) return
         setLiveStats(stats)
         setLiveStatsLoading(false)
       })
       .catch((err) => {
+        if (!active) return
         setLiveStatsError(err.message)
         setLiveStatsLoading(false)
       })
+    return () => {
+      active = false
+    }
   }, [])
 
   const dailyData = createSampleDailyDonations()
@@ -92,8 +106,8 @@ export default function ImpactPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="Total food rescued"
-            value={formatNumber(localRescued)}
-            sub="Items in completed pickups"
+            value={localRescuedLabel}
+            sub="Food by unit type"
             icon={PackageCheck}
             tone="emerald"
           />
@@ -201,7 +215,7 @@ export default function ImpactPage() {
                 value={
                   Object.entries(liveStats.completed_quantity_by_unit)
                     .filter(([_unit, qty]) => (qty ?? 0) > 0)
-                    .map(([unit, qty]) => formatNumber(qty as number) + ' ' + unit)
+                    .map(([unit, qty]) => formatNumber(qty) + ' ' + unit)
                     .join(', ')
                 }
                 sub="Food by unit type"

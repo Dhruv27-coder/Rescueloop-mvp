@@ -17,6 +17,7 @@ import { Field, Input, Select, Textarea } from '../../components/ui/FormControls
 const HOUR = 60 * 60 * 1000
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_PATTERN = /^[+\d][\d\s-]{7,}$/
+const MAX_QUANTITY = 1_000_000
 const INITIAL_DEADLINE = toDateTimeLocalValue(new Date(Date.now() + 6 * HOUR))
 const MIN_DEADLINE = toDateTimeLocalValue(new Date())
 
@@ -99,8 +100,10 @@ export default function CreateDonationPage() {
     const next: FormErrors = {}
     if (form.foodName.trim().length < 2) next.foodName = 'Enter the food name.'
     const quantity = Number(form.quantity)
-    if (!form.quantity.trim() || Number.isNaN(quantity) || quantity <= 0) {
+    if (!form.quantity.trim() || !Number.isFinite(quantity) || quantity <= 0) {
       next.quantity = 'Enter a quantity greater than 0.'
+    } else if (quantity > MAX_QUANTITY) {
+      next.quantity = 'Enter a quantity up to 10,00,000.'
     }
     if (form.description.trim().length < 10) next.description = 'Add a short description (at least 10 characters).'
     if (form.pickupLocation.trim().length < 4) next.pickupLocation = 'Enter the full pickup address.'

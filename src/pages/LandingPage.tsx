@@ -53,8 +53,8 @@ const STEPS: Array<{ icon: LucideIcon; title: string; text: string }> = [
 const FEATURES: Array<{ icon: LucideIcon; title: string; text: string }> = [
   {
     icon: Sparkles,
-    title: 'Smart donation assistant',
-    text: 'Type what is left in plain words. The assistant extracts food name, quantity, category and description for quick review.',
+    title: 'Rule-based donation assistant',
+    text: 'Type what is left in plain words. A local, rule-based parser extracts food name, quantity, category and description for quick review. No generative AI is used.',
   },
   {
     icon: ClipboardList,

@@ -55,6 +55,9 @@ function friendlyDbError(error: { code?: string; message?: string } | null | und
   if (code === '23514' || message.includes('pickup deadline') || message.includes('violates check constraint')) {
     return 'Some donation details are not valid. Check the fields and the pickup deadline, then try again.'
   }
+  if (code === '22003' || message.includes('out of range')) {
+    return 'The quantity or another number is too large. Use a smaller value and try again.'
+  }
   if (message.includes('failed to fetch') || message.includes('networkerror') || message.includes('load failed')) {
     return 'Cannot reach the server. Check your internet connection and try again.'
   }

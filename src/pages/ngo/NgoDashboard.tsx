@@ -172,7 +172,12 @@ export default function NgoDashboard() {
     if (completingId) return
     // completeClaim() is gated on the claim id. Find the claim id for this donation from the
     // claims-by-id map so the database identity check can run against the right claim.
-    const claimId = claimsById.get(donation.id) ?? selectedId ?? donation.id
+    const claimId = claimsById.get(donation.id)
+    if (!claimId) {
+      setSelectedId(null)
+      setActionError('Could not find this claim. Refresh the list and try again.')
+      return
+    }
     setCompletingId(claimId)
     setNotice(null)
     setActionError(null)

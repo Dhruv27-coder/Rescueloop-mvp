@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { DonationsProvider } from './context/DonationsContext'
 import { ProtectedRoute } from './components/layout/ProtectedRoute'
@@ -35,6 +35,9 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            {/* Short links for the donor workspace. They still pass through the donor route guard. */}
+            <Route path="/assistant" element={<Navigate to="/donor/assistant" replace />} />
+            <Route path="/donor/create" element={<Navigate to="/donor/new" replace />} />
 
             <Route element={<ProtectedRoute />}>
               <Route element={<DashboardLayout />}>

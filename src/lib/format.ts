@@ -19,7 +19,8 @@ export function formatShortDate(date: Date): string {
   return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
 }
 
-export function formatNumber(value: number): string {
+export function formatNumber(value: number | null | undefined): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return '0'
   return value.toLocaleString('en-IN')
 }
 

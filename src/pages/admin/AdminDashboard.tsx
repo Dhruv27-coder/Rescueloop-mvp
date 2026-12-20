@@ -130,7 +130,7 @@ export default function AdminDashboard() {
 
       <DemoBanner>
         <span className="font-semibold">Demo workspace.</span> This overview combines sample records with donations
-        stored in this browser. No live backend is connected.
+        stored in this browser. It is not connected to the live database.
       </DemoBanner>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
